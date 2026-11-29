@@ -13,8 +13,8 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'Xacro',
-  description: 'Xacro is a ROS XML macro language used to generate URDF robot descriptions with properties, macros, includes, arguments and conditional structure.',
+  title: 'What Is Xacro? ROS XML Macros and URDF',
+  description: 'Learn what Xacro is in ROS, how XML macros generate URDF robot descriptions, and why the expanded robot model matters for simulation and import.',
   canonicalPath: '/xacro',
   record: citationRecord,
 })
@@ -23,7 +23,7 @@ export default function XacroPage() {
   return (
     <ConceptPage
       eyebrow="XACRO"
-      title="Xacro generates robot descriptions; it is not the final robot model consumed by most tools."
+      title="What is Xacro in ROS? From XML macros to URDF"
       lead="Xacro adds reusable macros, properties, includes, arguments and conditional generation to XML robot-description workflows. In common ROS usage, Xacro source is expanded into URDF before downstream tools consume the model."
       citationRecord={citationRecord}
       sources={[
@@ -37,6 +37,12 @@ export default function XacroPage() {
         {href:'/robot-description-inspector',title:'Robot Description Inspector',copy:'Inspect Xacro source without pretending its macros have already been expanded.'},
       ]}
     >
+      <ConceptSection kicker="XACRO VS URDF" title="Xacro is the source; URDF is the expanded robot description.">
+        <p>
+          Use Xacro when a model needs reusable definitions, parameters or conditional structure. The expanded <a href="/urdf">URDF</a> is the artifact that downstream robot-model tools commonly consume. Keep both the source and generated model when documenting a reproducible workflow.
+        </p>
+      </ConceptSection>
+
       <ConceptSection kicker="WHY XACRO" title="Large descriptions need reuse and parameterization.">
         <ConceptGrid items={[
           {label:'01',title:'Properties',copy:'Reuse constants instead of repeating values throughout the model.'},

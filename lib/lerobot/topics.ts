@@ -21,9 +21,9 @@ export type LeRobotTopic = {
 export const lerobotTopics: LeRobotTopic[] = [
   {
     slug:'so101-calibration',
-    title:'SO-101 Calibration in LeRobot',
+    title:'SO-101 Calibration in LeRobot: Leader and Follower',
     description:'How SO-101 leader and follower calibration works in LeRobot, why persistent robot IDs matter, and how to record reproducible calibration evidence.',
-    h1:'SO-101 calibration is a correspondence problem, not a one-time setup checkbox.',
+    h1:'SO-101 calibration in LeRobot: leader, follower and robot identity',
     lead:'LeRobot stores calibration against the configured robot/teleoperator identity. Reusing the same IDs across calibration, teleoperation and recording matters because joint positions must refer to the same actual mechanical configuration.',
     maturity:'FIELD METHOD · OPERATOR-CONFIRMED CALIBRATION',
     evidenceBoundary:'Persistent leader and follower calibration was reported as working in the OpenRGD lab; calibration JSON hashes and a complete independently audited commissioning trace are not publicly archived.',
@@ -106,9 +106,9 @@ export const lerobotTopics: LeRobotTopic[] = [
   },
   {
     slug:'so101-dataset',
-    title:'SO-101 LeRobotDataset: Recording and Provenance',
+    title:'SO-101 Dataset: Recording and Provenance in LeRobot',
     description:'How to build a reproducible SO-101 LeRobotDataset v3: state/action schemas, video synchronization, calibration provenance, episode records and the OpenRGD smoke baseline.',
-    h1:'A useful robot-learning dataset is more than a folder of episodes.',
+    h1:'SO-101 datasets in LeRobot: recording episodes and preserving provenance',
     lead:'LeRobotDataset stores state/action time series, multimodal video and episode metadata. OpenRGD adds a provenance question: can each row be traced to the physical robot, calibration, camera and task protocol that produced it?',
     maturity:'DATASET REFERENCE · SMOKE RECORD OPERATOR-CONFIRMED',
     evidenceBoundary:'One local no-video episode was reported; a public v3 dataset, pinned revision, video-synchronized dataset and training-ready evaluation corpus are not yet available as OpenRGD evidence.',
@@ -121,6 +121,7 @@ export const lerobotTopics: LeRobotTopic[] = [
     ],
     related:[
       {href:'/lerobot/so101-teleoperation',title:'Teleoperation',copy:'Generate human-driven trajectories with a commissioned SO-101.'},
+      {href:'/lerobot/so101-calibration',title:'SO-101 Calibration',copy:'Record the leader and follower configuration before collecting episodes.'},
       {href:'/lerobot/so101-evaluation',title:'Evaluation Protocol',copy:'Keep training and evaluation episodes separate.'},
       {href:'/lerobot/so101-inference-latency',title:'Timing',copy:'Why dataset FPS and acquisition timestamps do not equal feedback latency.'}
     ],

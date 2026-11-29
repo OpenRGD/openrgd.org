@@ -13,8 +13,8 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'URDF to MJCF',
-  description: 'URDF to MJCF conversion: how MuJoCo loads URDF, where MJCF is more expressive, what to review after conversion and why conversion is not semantic equivalence.',
+  title: 'URDF to MJCF: MuJoCo Conversion and Validation',
+  description: 'Learn how MuJoCo loads URDF and produces MJCF, which model properties to review after conversion, and why a successful import does not prove equivalence.',
   canonicalPath: '/urdf-to-mjcf',
   record: citationRecord,
 })
@@ -23,7 +23,7 @@ export default function UrdfToMjcfPage() {
   return (
     <ConceptPage
       eyebrow="URDF → MJCF"
-      title="MuJoCo can load URDF, but a useful MJCF derivative deserves an explicit review."
+      title="URDF to MJCF: converting a robot model for MuJoCo"
       lead="MuJoCo accepts URDF as a high-level model input and can serialize model specifications as MJCF. The conversion crosses from a portable ROS-oriented structure into a richer MuJoCo-native modeling language."
       citationRecord={citationRecord}
       sources={[
@@ -38,6 +38,12 @@ export default function UrdfToMjcfPage() {
         {href:'/robot-description-inspector',title:'Robot Description Inspector',copy:'Inspect the source structure before conversion.'},
       ]}
     >
+      <ConceptSection kicker="CONVERSION SCOPE" title="Conversion and format comparison are different questions.">
+        <p>
+          This guide focuses on converting an existing URDF model for MuJoCo and reviewing the resulting MJCF. If you are choosing a source format, start with <a href="/urdf-vs-mjcf">URDF vs MJCF</a>, which compares their modeling responsibilities.
+        </p>
+      </ConceptSection>
+
       <ConceptSection kicker="SUPPORTED PATH" title="URDF can enter MuJoCo's parser and be serialized into native XML.">
         <ConceptFlow items={['URDF','MuJoCo parser','mjSpec / compiled model','MJCF serialization','Target review']}/>
         <p>

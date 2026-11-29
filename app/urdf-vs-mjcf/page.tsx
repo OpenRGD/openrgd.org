@@ -13,8 +13,8 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'URDF vs MJCF',
-  description: 'Compare URDF and MJCF: ROS-oriented robot description versus MuJoCo-native dynamic-system modeling.',
+  title: 'URDF vs MJCF: ROS and MuJoCo Robot Modeling',
+  description: 'Compare URDF and MJCF for robot modeling: links, joints, actuators, sensors, portability and MuJoCo-native simulation features.',
   canonicalPath: '/urdf-vs-mjcf',
   record: citationRecord,
 })
@@ -23,7 +23,7 @@ export default function UrdfVsMjcfPage() {
   return (
     <FormatVsFormatPage
       eyebrow="URDF VS MJCF"
-      title="Interchange-oriented robot structure or MuJoCo-native dynamic modeling?"
+      title="URDF vs MJCF: portable robot models or MuJoCo-native dynamics?"
       lead="MuJoCo supports URDF because many robots already use it, but its documentation states that URDF represents only a subset of the model elements available through MJCF."
       leftName="URDF"
       leftHref="/urdf"
@@ -60,6 +60,14 @@ export default function UrdfVsMjcfPage() {
         {label:'ROS — URDF documentation',href:'https://docs.ros.org/en/rolling/p/urdf'},
       ]}
       citationRecord={citationRecord}
-    />
+    >
+      <section className="shell content-section">
+        <div className="content-section-head">
+          <p className="kicker">CONVERSION</p>
+          <h2>Moving an existing model into MuJoCo?</h2>
+        </div>
+        <p>Read the <a href="/urdf-to-mjcf">URDF to MJCF conversion reference</a> for loading, serialization and post-conversion checks.</p>
+      </section>
+    </FormatVsFormatPage>
   )
 }

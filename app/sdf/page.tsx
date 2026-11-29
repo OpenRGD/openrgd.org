@@ -14,8 +14,8 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'SDF / SDFormat',
-  description: 'SDFormat is an XML format for describing robots, models, sensors, physics and full simulation environments.',
+  title: 'SDFormat (SDF): Robot and World Description',
+  description: 'What is SDFormat (SDF)? Explore the XML format for robot models, sensors, physics and simulation worlds, and compare its scope with URDF.',
   canonicalPath: '/sdf',
   record: citationRecord,
 })
@@ -24,7 +24,7 @@ export default function SdfPage() {
   return (
     <ConceptPage
       eyebrow="SDF / SDFORMAT"
-      title="A simulation-oriented description of robots and worlds."
+      title="What is SDFormat (SDF)? Describing robots and simulation worlds"
       lead="SDFormat is an XML format created for robot simulation, visualization and control contexts. It can describe robots, static and dynamic objects, sensors, lighting, terrain, physics and complete worlds."
       citationRecord={citationRecord}
       sources={[

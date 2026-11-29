@@ -13,8 +13,8 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'Vision-Language-Action Models (VLA)',
-  description: 'What is a Vision-Language-Action model? Learn how VLA models combine vision, language, robot state and action generation, how they differ from VLMs, and how they connect to robot control.',
+  title: 'What Is a VLA Model? Vision-Language-Action in Robotics',
+  description: 'Learn what Vision-Language-Action (VLA) models are, how they use vision, language and robot state to predict actions, and where robot control begins.',
   canonicalPath: '/vla',
   record: citationRecord,
 })
@@ -22,7 +22,7 @@ export const metadata: Metadata = referenceMetadata({
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
-  headline: 'Vision-Language-Action Models (VLA): How Robots See, Understand and Act',
+  headline: 'What is a Vision-Language-Action (VLA) model?',
   mainEntityOfPage: 'https://openrgd.org/vla',
   about: [
     { '@type': 'Thing', name: 'Vision-Language-Action model' },
@@ -38,7 +38,7 @@ export default function VlaPage() {
   return (
     <ConceptPage
       eyebrow="VISION-LANGUAGE-ACTION MODELS · VLA"
-      title="Vision-Language-Action models connect what a robot sees and is told to what it does next."
+      title="What is a Vision-Language-Action (VLA) model?"
       lead="A Vision-Language-Action model, or VLA model, is a multimodal robot policy that conditions on visual observations and language instructions — often together with robot state — and predicts an action representation that can be used to control an embodied system."
       jsonLd={jsonLd}
       citationRecord={citationRecord}
