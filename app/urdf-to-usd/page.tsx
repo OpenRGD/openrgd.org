@@ -13,7 +13,7 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'URDF to USD',
+  title: 'URDF to USD: Isaac Sim Import and Asset Review',
   description: 'URDF to USD conversion in Isaac Sim: importer behavior, asset structure, mesh and collision options, fixed-joint handling and post-import review.',
   canonicalPath: '/urdf-to-usd',
   record: citationRecord,
@@ -23,7 +23,7 @@ export default function UrdfToUsdPage() {
   return (
     <ConceptPage
       eyebrow="URDF → USD"
-      title="URDF can become a USD robot asset, but the target stage owns more than the source file did."
+      title="URDF to USD: importing a robot model into Isaac Sim"
       lead="Isaac Sim provides an official URDF importer that converts URDF robot models into USD assets. Importer options can restructure meshes, collision and fixed-joint representation, so conversion settings belong in the provenance record."
       citationRecord={citationRecord}
       sources={[
@@ -38,6 +38,12 @@ export default function UrdfToUsdPage() {
         {href:'/docs/import-usd',title:'OpenRGD USD Import',copy:'See the narrow auditable USD/USDA evidence subset OpenRGD currently imports.'},
       ]}
     >
+      <ConceptSection kicker="CONVERSION SCOPE" title="Import a robot model, then review the resulting asset.">
+        <p>
+          This reference concerns Isaac Sim's URDF importer, not a universal conversion guarantee. For a decision about which format to author in, see <a href="/urdf-vs-usd">URDF vs USD</a>.
+        </p>
+      </ConceptSection>
+
       <ConceptSection kicker="IMPORT PATH" title="Isaac Sim exposes URDF-to-USD through UI and Python APIs.">
         <ConceptFlow items={['URDF','Importer config','URDF importer','USD asset','Isaac / OpenUSD workflow']}/>
       </ConceptSection>

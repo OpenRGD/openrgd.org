@@ -24,7 +24,7 @@ const provenanceSources = [
 ]
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'Robot Description Formats',
+  title: 'Robot Description Formats: URDF, USD, SDF, MJCF and RGD',
   description: 'Compare Xacro, URDF, OpenUSD, SDFormat, MJCF and RGD by responsibility: robot structure, scene composition, simulation, dynamic-system modeling and semantic embodiment.',
   canonicalPath: '/robot-description-formats',
   record: citationRecord,
@@ -36,7 +36,7 @@ export default function RobotDescriptionFormatsPage() {
       <SiteHeader />
       <section className="content-hero shell">
         <p className="kicker">ROBOT DESCRIPTION FORMATS</p>
-        <h1>Structure, scenes, simulation and semantic embodiment are different jobs.</h1>
+        <h1>Robot description formats: structure, simulation and semantic embodiment</h1>
         <p>
           Xacro, URDF, USD, SDFormat, MJCF and RGD overlap in useful ways, but they are not interchangeable.
           The important question is not “which format wins?” — it is “which layer owns which responsibility?”

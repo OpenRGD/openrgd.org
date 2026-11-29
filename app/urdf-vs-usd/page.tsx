@@ -13,8 +13,8 @@ const citationRecord: CitationRecordData = {
 }
 
 export const metadata: Metadata = referenceMetadata({
-  title: 'URDF vs USD',
-  description: 'Compare URDF and OpenUSD for robotics: robot-model structure versus scalable scene description, composition and physics schemas.',
+  title: 'URDF vs USD: Robot Models and Scene Composition',
+  description: 'Compare URDF and OpenUSD for robotics: links and joints, scene composition, physics, portability, and when a workflow benefits from both formats.',
   canonicalPath: '/urdf-vs-usd',
   record: citationRecord,
 })
@@ -23,7 +23,7 @@ export default function UrdfVsUsdPage() {
   return (
     <FormatVsFormatPage
       eyebrow="URDF VS USD"
-      title="A robot model and a composable scenegraph solve different scales of the problem."
+      title="URDF vs USD: which format fits your robotics workflow?"
       lead="URDF is compact and robot-centric. OpenUSD is a general, scalable scene-description and composition platform with schemas spanning geometry, animation, lighting and physics."
       leftName="URDF"
       leftHref="/urdf"
@@ -60,6 +60,14 @@ export default function UrdfVsUsdPage() {
         {label:'OpenUSD — Quickstart concepts',href:'https://openusd.org/files/USD_Quickstart_Guide.pdf'},
       ]}
       citationRecord={citationRecord}
-    />
+    >
+      <section className="shell content-section">
+        <div className="content-section-head">
+          <p className="kicker">CONVERSION</p>
+          <h2>Already have a URDF model?</h2>
+        </div>
+        <p>See the <a href="/urdf-to-usd">URDF to USD conversion reference</a> for Isaac Sim importer choices and asset review.</p>
+      </section>
+    </FormatVsFormatPage>
   )
 }
