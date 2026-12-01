@@ -36,6 +36,148 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    "slug": "from-actuator-datasheets-to-robot-descriptions",
+    "title": "From actuator datasheets to robot descriptions",
+    "description": "An OpenRGD documentary pilot examines why stall torque, continuous ratings, electrical reference planes and variable stiffness cannot be reduced to unqualified scalar limits.",
+    "category": "Research",
+    "publishedAt": "2026-12-01",
+    "modifiedAt": "2026-12-01",
+    "readTime": "6 min",
+    "lead": "An actuator datasheet is a collection of claims about a component under particular conditions, not a complete description of what an installed robot can do. Our first Actuator Registry research note asks which of those distinctions must survive translation into machine-readable robot context.",
+    "sections": [
+      {
+        "id": "study-scope",
+        "title": "A small study with an explicit evidence boundary.",
+        "paragraphs": [
+          "ACT-RS-001, version 0.1.0, is an exploratory documentary working paper. The public example selects 22 observation records from seven manufacturer references, across six commercial subjects: two bare-motor winding variants, two geared modules, a smart servo and a variable-stiffness actuator. It is a purposive engineering sample, not a survey of the actuator market.",
+          "We retain the commercial subject, source, quantity, unit, value shape, rating, physical boundary, origin and operating conditions. The accompanying code reproduces elementary calculations and demonstrates six deliberate information-loss transformations. No robot or motor was physically tested, no independent scientific validation is claimed and the manuscript is not peer reviewed."
+        ]
+      },
+      {
+        "id": "ratings",
+        "title": "The same torque unit can describe different physical claims.",
+        "paragraphs": [
+          "For maxon EC-i 40 articles 496660 and 496661, the manufacturer explicitly identifies nominal torque with maximum continuous torque for those articles: 209 mNm and 208 mNm respectively. Their stated electrical constants differ. That explicit manufacturer convention is evidence for these records, not a rule for every motor.",
+          "ROBOTIS reports XM430-W350 stall torque of 4.1 N·m at 12 V. Its US product listing separately describes 0.82 N·m as an estimated continuous rating, calculated at 20% of stall torque. The ratio is five, but it does not demonstrate a fivefold measured performance error, nor establish a general derating factor.",
+          "The same shared e-Manual lists no-load speed of 46 rpm at 12 V. Stall and no-load are different operating states. Putting them together as two unqualified maxima cannot establish an operating curve."
+        ],
+        "note": "A source-backed value can be correctly transcribed and still be incorrectly interpreted. We preserve the manufacturer's rating, origin and conditions rather than treating every torque value as an executable limit."
+      },
+      {
+        "id": "physical-scope",
+        "title": "A motor, a geared module and an installed joint are not interchangeable.",
+        "paragraphs": [
+          "A terminal resistance value is not automatically a winding-phase resistance. A motor coefficient cannot simply be interpreted at a geared output without an explicit mechanical and electrical convention.",
+          "The CubeMars AK80-9 V3.0 KV100 and AK60-6 V3.0 KV80 product listings include a driver-board configuration choice. A mechanical module label therefore does not establish which controller is installed. Internal reduction also differs from the reduction configured for the robot joint."
+        ],
+        "bullets": [
+          "Preserve the exact commercial article or unresolved configuration.",
+          "Separate motor coordinates, transmission and output reference planes.",
+          "Distinguish documented driver support from installed controller and firmware.",
+          "Retain source and measurement convention; do not infer missing data."
+        ]
+      },
+      {
+        "id": "variable-stiffness",
+        "title": "A variable-stiffness actuator has a coupled performance space.",
+        "paragraphs": [
+          "The qbmove Advanced product page reports nominal torque of 5.5 N·m, nominal speed of 5.5 rad/s and a stiffness range of 0.5–83.5 N·m/rad. The stiffness endpoints differ by a factor of 167, but this number does not demonstrate that every stiffness is reachable at every speed or load.",
+          "The range must not be interpreted as a Cartesian product of independently achievable extrema. An evidence-aware model must be able to represent load and configuration dependence, internal and output coordinates, uncertainty and bounded constitutive relations. The signed active rotation interval must also remain distinct from an unsigned travel magnitude."
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Separate nominal evidence, robot design and observed reality.",
+        "paragraphs": [
+          "OpenRGD's actuator research distinguishes three levels: manufacturer or laboratory evidence for a nominal component; the local robot design and selected configuration; and the observed installed instance, including identity, calibration, operating state and history.",
+          "Execution authority remains independent of all three. Importing a vendor specification, passing a schema validator or updating a model revision does not authorize movement. The candidate ontology and Core crosswalk provide reviewable building blocks, not an accepted new runtime or normative standard."
+        ]
+      },
+      {
+        "id": "reproduction",
+        "title": "Read the original study and reproduce the diagnostic results.",
+        "paragraphs": [
+          "The GitHub study directory contains the English manuscript, selected factual observations in JSON, expected diagnostic results, an offline Python checker, tests and a public-release allowlist. Run the checker and tests with Python 3.10 or later using the standard library. The source-version identifier is the linked Git commit.",
+          "The six deliberately lossy representations demonstrate that particular fields carry information in this example. They are not an experimental measure of robot performance or a benchmark of AI extraction accuracy. The public selection is not a release of the private research archive or benchmark answers.",
+          "The source pages were examined through indexed or cached manufacturer text on 1 December 2026. Exact original document bytes, editions, hardware revisions and source rights are not independently established. The study is a working-paper candidate; no journal acceptance or DOI has been assigned."
+        ],
+        "code": {
+          "label": "Reproduction in the study directory",
+          "value": "python3 check_study.py\npython3 -m unittest -v test_study.py"
+        },
+        "note": "Public reading and reproducibility are the immediate goal. Third-party documents, CAD, images and private research remain outside this release; their rights and the formal reuse license for original research remain separate review items."
+      }
+    ],
+    "sources": [
+      {
+        "label": "ACT-RS-001 v0.1.0 — full technical study (exact public commit)",
+        "href": "https://github.com/OpenRGD/actuators-registry/blob/2ccbbe87f2c2eea137bc194669d220d5075036f7/research/actuator-semantics/v0.1.0/README.md"
+      },
+      {
+        "label": "Selected public observations (JSON)",
+        "href": "https://github.com/OpenRGD/actuators-registry/blob/2ccbbe87f2c2eea137bc194669d220d5075036f7/research/actuator-semantics/v0.1.0/observations.json"
+      },
+      {
+        "label": "Expected diagnostic results and reproduction",
+        "href": "https://github.com/OpenRGD/actuators-registry/blob/2ccbbe87f2c2eea137bc194669d220d5075036f7/research/actuator-semantics/v0.1.0/expected-results.json"
+      },
+      {
+        "label": "maxon EC-i 40 — article 496660",
+        "href": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/496660"
+      },
+      {
+        "label": "maxon EC-i 40 — article 496661",
+        "href": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/EC-i/496661?download=show"
+      },
+      {
+        "label": "CubeMars AK80-9 V3.0 KV100",
+        "href": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+      },
+      {
+        "label": "CubeMars AK60-6 V3.0 KV80",
+        "href": "https://www.cubemars.com/product/ak60-6-v3-0-kv80-robotic-actuator.html"
+      },
+      {
+        "label": "ROBOTIS XM430-W350-T/R e-Manual",
+        "href": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+      },
+      {
+        "label": "ROBOTIS America — estimated rated torque disclosure",
+        "href": "https://robotis.us/products/dynamixel-xm430-w350-t?dxl1=XM430-W350-T&dxl2=XM430-W210-R"
+      },
+      {
+        "label": "qbrobotics qbmove Advanced",
+        "href": "https://qbrobotics.com/product/qbmove-advanced/"
+      },
+      {
+        "label": "Candidate actuator ontology v0.2.0",
+        "href": "https://github.com/OpenRGD/actuators-registry/blob/fefb64f6b99cdff602b796b174a56426116bf6e9/contracts/actuator/v0.2.0/ontology-extension.json"
+      },
+      {
+        "label": "Bidirectional Core crosswalk",
+        "href": "https://github.com/OpenRGD/actuators-registry/blob/3b3fcb5e137dff75d2cf278155516f7ff439a291/docs/reviews/act-02b3b4b/core-crosswalk.json"
+      }
+    ],
+    "related": [
+      {
+        "label": "OpenRGD Research",
+        "href": "/research"
+      },
+      {
+        "label": "Research Methodology",
+        "href": "/research/methodology"
+      },
+      {
+        "label": "RGD Physics",
+        "href": "/research/rgd-physics"
+      },
+      {
+        "label": "Robot Description",
+        "href": "/robot-description"
+      }
+    ]
+  },
+  {
     "slug": "openrgd-0-2-0-why-robot-graph-definition-exists",
     "title": "OpenRGD 0.2.0 — Why Robot Graph Definition exists",
     "description": "Why OpenRGD separates semantic embodiment from robot description, runtime execution and hardware authority — and what the 0.2.0 Draft actually defines.",
