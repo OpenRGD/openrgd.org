@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {test} from 'node:test'
+import {validateEditorialRegistry, publicStudies, reviewStudies, listedBlogPath, browsableBlogPath, isReleased, paperUrl, canonicalUrl} from '../lib/research/editorial-policy.mjs'
+const r=JSON.parse(readFileSync(new URL('../data/research/editorial/registry.v1.json',import.meta.url),'utf8'))
+const now=Date.parse('2026-12-02T12:00:00Z')
+const s=r.studies[0]
+const change=fn=>{const x=structuredClone(r);fn(x,x.studies[0]);return x}
+const released=()=>change((x,t)=>{t.release={status:'released',public_review:false,approved_at:'2026-12-01T10:00:00Z',published_at:'2026-12-02T10:00:00Z'};t.attribution.status='approved';t.reuse_license.status='approved';t.reuse_license.granted_spdx='CC-BY-4.0';t.technical_reference.visibility='public_release'})
+test('pilot metadata and exact source pin',()=>{assert.deepEqual(validateEditorialRegistry(r),{studies:1,terms:26,series:1,sites:3});assert.match(paperUrl(s),/\/blob\/[a-f0-9]{40}\//);assert.equal(canonicalUrl(r,s),'https://openrgd.org'+s.canonical_path)})
+test('candidate review separate from released catalog and SEO',()=>{assert.equal(publicStudies(r,'openrgd',null,now).length,0);assert.equal(reviewStudies(r,'openrgd').length,1);assert.equal(listedBlogPath(r,s.canonical_path,now),false);assert.equal(browsableBlogPath(r,s.canonical_path,now),true);assert.equal(listedBlogPath(r,'/blog/legacy',now),true)})
+test('affinities never publish elsewhere',()=>{const x=released();assert.equal(publicStudies(x,'openrgd',null,now).length,1);assert.equal(publicStudies(x,'italiarobotica',null,now).length,0);assert.equal(publicStudies(x,'robotchronograf',null,now).length,0)})
+test('controlled filters distinguish method and topic',()=>{const x=released();assert.equal(publicStudies(x,'openrgd','actuation',now).length,1);assert.equal(publicStudies(x,'openrgd','documentary-research',now).length,1);assert.equal(publicStudies(x,'openrgd','unknown',now).length,0)})
+test('release requires attribution, license, date and explicit release',()=>{assert.equal(isReleased(s,now),false);const x=released();assert.equal(isReleased(x.studies[0],now),true);x.studies[0].reuse_license.granted_spdx=null;assert.equal(isReleased(x.studies[0],now),false);assert.throws(()=>validateEditorialRegistry(x))})
+test('future release not listed',()=>{const x=released();x.studies[0].release.published_at='2026-12-03T10:00:00Z';assert.equal(publicStudies(x,'openrgd',null,now).length,0)})
+test('draft and withdrawn records not browsable',()=>{for(const status of ['draft','withdrawn']){const x=change((r,t)=>{t.release.status=status;t.release.public_review=false});assert.equal(browsableBlogPath(x,s.canonical_path,now),false)}})
+test('unknown tag or wrong facet rejected',()=>{assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.topic_ids.push('invented'))));assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.topic_ids.push('benchmarking'))))})
+test('duplicate tag rejected',()=>assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.topic_ids.push(t.topic_ids[0])))))
+test('duplicate study and canonical address rejected',()=>{assert.throws(()=>validateEditorialRegistry(change((r,t)=>r.studies.push(structuredClone(t)))));assert.throws(()=>validateEditorialRegistry(change((r,t)=>r.studies.push({...structuredClone(t),study_id:'ACT-RS-002'}))))})
+test('site mismatch or invalid canonical path rejected',()=>{assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.canonical_site='unknown')));assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.canonical_path='https://other.invalid/post')))})
+test('affinity promotion rejected',()=>assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.affinities[0].state='published'))))
+test('dangling and self relation rejected',()=>{assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.related_studies.push({type:'extends',target_study_id:'ACT-RS-999'}))));assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.related_studies.push({type:'extends',target_study_id:t.study_id}))))})
+test('private or mutable reference rejected',()=>{assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.technical_reference.commit='main')));assert.throws(()=>validateEditorialRegistry(change((r,t)=>t.technical_reference.path='private/benchmark-reference.json')))})
+test('release without public technical reference rejected',()=>{const x=released();x.studies[0].technical_reference.visibility='public_review_material';assert.throws(()=>validateEditorialRegistry(x))})
+test('actual blog and sitemap integrate the release gate',()=>{const blog=readFileSync(new URL('../app/blog/page.tsx',import.meta.url),'utf8');const sitemap=readFileSync(new URL('../app/sitemap.ts',import.meta.url),'utf8');const article=readFileSync(new URL('../app/blog/[slug]/page.tsx',import.meta.url),'utf8');assert.ok(blog.includes('listedBlogPath'));assert.ok(sitemap.includes('listedBlogPath'));assert.ok(article.includes('index:false')&&article.includes('ResearchPublicationMeta'))})

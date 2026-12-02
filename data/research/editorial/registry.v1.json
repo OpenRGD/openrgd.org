@@ -1,0 +1,331 @@
+{
+  "profile": "research-editorial-v1-candidate",
+  "taxonomy": {
+    "id": "research-topics",
+    "version": "0.1.0",
+    "custodian_site": "openrgd",
+    "terms": [
+      {
+        "id": "actuation",
+        "facet": "subject",
+        "labels": {
+          "en": "Actuation",
+          "it": "Attuazione"
+        }
+      },
+      {
+        "id": "actuator-ontology",
+        "facet": "subject",
+        "labels": {
+          "en": "Actuator ontology",
+          "it": "Ontologia degli attuatori"
+        }
+      },
+      {
+        "id": "robot-description",
+        "facet": "subject",
+        "labels": {
+          "en": "Robot description",
+          "it": "Descrizione robotica"
+        }
+      },
+      {
+        "id": "electromechanics",
+        "facet": "subject",
+        "labels": {
+          "en": "Electromechanics",
+          "it": "Elettromeccanica"
+        }
+      },
+      {
+        "id": "variable-stiffness",
+        "facet": "subject",
+        "labels": {
+          "en": "Variable stiffness",
+          "it": "Rigidità variabile"
+        }
+      },
+      {
+        "id": "physical-modeling",
+        "facet": "subject",
+        "labels": {
+          "en": "Physical modeling",
+          "it": "Modellazione fisica"
+        }
+      },
+      {
+        "id": "metrology",
+        "facet": "subject",
+        "labels": {
+          "en": "Metrology",
+          "it": "Metrologia"
+        }
+      },
+      {
+        "id": "calibration",
+        "facet": "subject",
+        "labels": {
+          "en": "Calibration",
+          "it": "Calibrazione"
+        }
+      },
+      {
+        "id": "robot-control",
+        "facet": "subject",
+        "labels": {
+          "en": "Robot control",
+          "it": "Controllo robotico"
+        }
+      },
+      {
+        "id": "embodied-ai",
+        "facet": "subject",
+        "labels": {
+          "en": "Embodied AI",
+          "it": "Intelligenza artificiale incarnata"
+        }
+      },
+      {
+        "id": "digital-twins",
+        "facet": "subject",
+        "labels": {
+          "en": "Digital twins",
+          "it": "Gemelli digitali"
+        }
+      },
+      {
+        "id": "time",
+        "facet": "subject",
+        "labels": {
+          "en": "Time",
+          "it": "Tempo"
+        }
+      },
+      {
+        "id": "synchronization",
+        "facet": "subject",
+        "labels": {
+          "en": "Synchronization",
+          "it": "Sincronizzazione"
+        }
+      },
+      {
+        "id": "temporal-evidence",
+        "facet": "subject",
+        "labels": {
+          "en": "Temporal evidence",
+          "it": "Evidenze temporali"
+        }
+      },
+      {
+        "id": "provenance",
+        "facet": "subject",
+        "labels": {
+          "en": "Provenance",
+          "it": "Provenienza delle evidenze"
+        }
+      },
+      {
+        "id": "causality",
+        "facet": "subject",
+        "labels": {
+          "en": "Causality",
+          "it": "Causalità"
+        }
+      },
+      {
+        "id": "robot-history",
+        "facet": "subject",
+        "labels": {
+          "en": "Robot history",
+          "it": "Storia robotica"
+        }
+      },
+      {
+        "id": "robot-memory",
+        "facet": "subject",
+        "labels": {
+          "en": "Robot memory",
+          "it": "Memoria robotica"
+        }
+      },
+      {
+        "id": "robot-hardware",
+        "facet": "subject",
+        "labels": {
+          "en": "Robot hardware",
+          "it": "Hardware robotico"
+        }
+      },
+      {
+        "id": "robot-safety",
+        "facet": "subject",
+        "labels": {
+          "en": "Robot safety",
+          "it": "Sicurezza robotica"
+        }
+      },
+      {
+        "id": "documentary-research",
+        "facet": "method",
+        "labels": {
+          "en": "Documentary research",
+          "it": "Ricerca documentale"
+        }
+      },
+      {
+        "id": "physical-experiment",
+        "facet": "method",
+        "labels": {
+          "en": "Physical experiment",
+          "it": "Sperimentazione fisica"
+        }
+      },
+      {
+        "id": "simulation",
+        "facet": "method",
+        "labels": {
+          "en": "Simulation",
+          "it": "Simulazione"
+        }
+      },
+      {
+        "id": "offline-conformance",
+        "facet": "method",
+        "labels": {
+          "en": "Offline conformance",
+          "it": "Conformità offline"
+        }
+      },
+      {
+        "id": "benchmarking",
+        "facet": "method",
+        "labels": {
+          "en": "Benchmarking",
+          "it": "Valutazione comparativa"
+        }
+      },
+      {
+        "id": "formal-analysis",
+        "facet": "method",
+        "labels": {
+          "en": "Formal analysis",
+          "it": "Analisi formale"
+        }
+      }
+    ]
+  },
+  "sites": [
+    {
+      "code": "openrgd",
+      "name": "OpenRGD",
+      "origin": "https://openrgd.org",
+      "language": "en",
+      "scope": "Robot semantics, software architecture, interoperability and embodied intelligence."
+    },
+    {
+      "code": "italiarobotica",
+      "name": "Italia Robotica",
+      "origin": "https://italiarobotica.it",
+      "language": "it",
+      "scope": "Hardware design, prototypes, physical testing and applied robotics."
+    },
+    {
+      "code": "robotchronograf",
+      "name": "Robot Chronograf",
+      "origin": "https://robotchronograf.org",
+      "language": "en",
+      "scope": "Time, clock domains, causality, temporal evidence and memory."
+    }
+  ],
+  "series": [
+    {
+      "id": "actuator-research",
+      "code": "ACT",
+      "titles": {
+        "en": "Actuator Research",
+        "it": "Ricerca sugli attuatori"
+      },
+      "custodian_site": "openrgd",
+      "description": "Nominal actuator evidence, electromechanical representation, metrology and interoperability."
+    }
+  ],
+  "studies": [
+    {
+      "study_id": "ACT-RS-001",
+      "series_id": "actuator-research",
+      "version": "0.1.0",
+      "title": "From actuator datasheets to robot descriptions",
+      "subtitle": "A documentary pilot on rating, scope and evidence preservation",
+      "language": "en",
+      "canonical_site": "openrgd",
+      "canonical_path": "/blog/from-actuator-datasheets-to-robot-descriptions",
+      "manuscript_date": "2026-12-01",
+      "scientific_status": "exploratory_working_paper",
+      "evidence_types": [
+        "documentary_research",
+        "offline_conformance"
+      ],
+      "peer_reviewed": false,
+      "physical_validation": false,
+      "topic_ids": [
+        "actuation",
+        "actuator-ontology",
+        "robot-description",
+        "electromechanics",
+        "variable-stiffness",
+        "physical-modeling",
+        "provenance"
+      ],
+      "method_ids": [
+        "documentary-research",
+        "offline-conformance"
+      ],
+      "technical_reference": {
+        "repository": "OpenRGD/actuators-registry",
+        "commit": "2ccbbe87f2c2eea137bc194669d220d5075036f7",
+        "path": "research/actuator-semantics/v0.1.0/README.md",
+        "visibility": "public_review_material"
+      },
+      "related_studies": [],
+      "affinities": [
+        {
+          "site": "italiarobotica",
+          "topic_ids": [
+            "actuation",
+            "electromechanics",
+            "variable-stiffness"
+          ],
+          "perspective": "Physical characterization of actuators and validation on robot joints.",
+          "state": "proposed_follow_up"
+        },
+        {
+          "site": "robotchronograf",
+          "topic_ids": [
+            "actuation",
+            "provenance"
+          ],
+          "perspective": "Time-domain evidence for current transients, response delays and stiffness transitions.",
+          "state": "proposed_follow_up"
+        }
+      ],
+      "attribution": {
+        "status": "pending_owner_review",
+        "display_name": "OpenRGD Research"
+      },
+      "reuse_license": {
+        "status": "pending_owner_review",
+        "proposed_spdx": "CC-BY-4.0",
+        "granted_spdx": null
+      },
+      "release": {
+        "status": "review_ready",
+        "public_review": true,
+        "approved_at": null,
+        "published_at": null
+      },
+      "publication_rights_note": "Newly authored working paper and selected public-source facts; no third-party document redistribution or private benchmark release.",
+      "doi": null
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { listCatalogEntries } from '@/lib/cms/catalog'
 import { canonicalUrl, indexableStaticRoutes } from '@/lib/seo/routes'
 import { blogPosts } from '@/lib/blog/posts'
+import { editorialRegistry, listedBlogPath, publicStudies } from '@/lib/research/editorial'
 
 export const revalidate = 3600
 
@@ -23,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url:canonicalUrl(pathname),
   }))
 
-  const blogEntries: MetadataRoute.Sitemap=blogPosts.map((post)=>({
+  const blogEntries: MetadataRoute.Sitemap=blogPosts.filter(post=>listedBlogPath(editorialRegistry,'/blog/'+post.slug)).map((post)=>({
     url:canonicalUrl('/blog/'+post.slug),
     lastModified:new Date(post.modifiedAt+'T00:00:00Z'),
   }))
@@ -40,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticEntries,
+    ...(publicStudies(editorialRegistry,'openrgd').length?[{url:canonicalUrl('/research/publications')}]:[]),
     ...blogEntries,
     ...robotEntries,
     ...organizationEntries,

@@ -1,7 +1,9 @@
 import SiteHeader from '@/components/site-header'
 import SiteFooter from '@/components/site-footer'
 import { standardMetadata } from '@/lib/seo/provenance'
-import { blogPosts } from '@/lib/blog/posts'
+import { blogPosts as allBlogPosts } from '@/lib/blog/posts'
+import { editorialRegistry, listedBlogPath } from '@/lib/research/editorial'
+const blogPosts=allBlogPosts.filter(p=>listedBlogPath(editorialRegistry,'/blog/'+p.slug))
 
 export const metadata = standardMetadata({
   title: 'Blog',
