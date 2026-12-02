@@ -35,5 +35,8 @@ jobs:
       - name: Validate research program and registration safety
         run: npm run validate:research
 
+      - name: Validate scientific editorial metadata and release gates
+        run: node --test scripts/test-research-editorial.mjs
+
       - name: Build
         run: npm run build

@@ -2,13 +2,15 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import SiteHeader from '@/components/site-header'
 import SiteFooter from '@/components/site-footer'
-import { articleMetadata } from '@/lib/seo/provenance'
+import { articleMetadata, standardMetadata } from '@/lib/seo/provenance'
+import { editorialRegistry, studyForPath, isReleased, browsableBlogPath } from '@/lib/research/editorial'
+import ResearchPublicationMeta from '@/components/research-publication-meta'
 import { blogPosts, getBlogPost } from '@/lib/blog/posts'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }))
+  return blogPosts.filter(post=>browsableBlogPath(editorialRegistry,'/blog/'+post.slug)).map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({
@@ -19,13 +21,15 @@ export async function generateMetadata({
   const { slug } = await params
   const post = getBlogPost(slug)
   if (!post) return {}
+  const study=studyForPath(editorialRegistry,'/blog/'+slug)
+  if(study&&!isReleased(study)) return standardMetadata({title:post.title,description:post.description,canonicalPath:'/blog/'+slug,robots:{index:false,follow:false}})
 
   return articleMetadata({
     title: post.title,
     description: post.description,
     canonicalPath: '/blog/' + post.slug,
-    publishedTime: post.publishedAt,
-    modifiedTime: post.modifiedAt,
+    publishedTime: study?.release.published_at?.slice(0,10) || post.publishedAt,
+    modifiedTime: study?.release.published_at?.slice(0,10) || post.modifiedAt,
   })
 }
 
@@ -45,7 +49,9 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params
   const post = getBlogPost(slug)
-  if (!post) notFound()
+  if (!post || !browsableBlogPath(editorialRegistry,'/blog/'+slug)) notFound()
+  const study=studyForPath(editorialRegistry,'/blog/'+slug)
+  const researchReleased=!study||isReleased(study)
 
   const url = 'https://openrgd.org/blog/' + post.slug
   const jsonLd = {
@@ -55,8 +61,8 @@ export default async function BlogPostPage({
     description: post.description,
     url,
     mainEntityOfPage: url,
-    datePublished: post.publishedAt,
-    dateModified: post.modifiedAt,
+    datePublished: study?.release.published_at?.slice(0,10) || post.publishedAt,
+    dateModified: study?.release.published_at?.slice(0,10) || post.modifiedAt,
     inLanguage: 'en',
     author: {
       '@type': 'Organization',
@@ -75,10 +81,10 @@ export default async function BlogPostPage({
   return (
     <main className="blog-article-page">
       <SiteHeader />
-      <script
+      {researchReleased&&<script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      />}
 
       <article className="shell blog-article">
         <header className="blog-article-header">
@@ -86,7 +92,7 @@ export default async function BlogPostPage({
           <h1>{post.title}</h1>
           <p className="blog-article-lead">{post.lead}</p>
           <div className="blog-article-meta">
-            <span>{formatDate(post.publishedAt)}</span>
+            <span>{study&&!researchReleased?'Manuscript · ':''}{formatDate(study?.release.published_at?.slice(0,10) || post.publishedAt)}</span>
             <span>{post.readTime}</span>
             <span>OpenRGD</span>
           </div>
@@ -104,6 +110,7 @@ export default async function BlogPostPage({
           </aside>
 
           <div className="blog-article-body">
+            {study&&<ResearchPublicationMeta study={study}/> }
             {post.sections.map((section, index) => (
               <section id={section.id} key={section.id} className="blog-article-section">
                 <p className="kicker">SECTION {String(index + 1).padStart(2, '0')}</p>
