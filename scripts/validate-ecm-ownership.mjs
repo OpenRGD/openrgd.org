@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import {readFileSync,readdirSync} from "node:fs"
+import {readFileSync,readdirSync,existsSync} from "node:fs"
 import {join} from "node:path"
 import {createRequire} from "node:module"
 const require=createRequire(import.meta.url)
@@ -20,7 +20,7 @@ function walk(path){
     }
   }
 }
-for(const path of ["app","components","lib","public"])walk(path)
+for(const path of ["app","components","lib","public"])if(existsSync(path))walk(path)
 const config=require("../next.config.js")
 const headers=(await config.headers()).flatMap(x=>x.headers)
 const csp=headers.find(x=>x.key.toLowerCase()==="content-security-policy")?.value
