@@ -4,7 +4,8 @@ import './globals.css'
 
 const siteDescription='An open, machine-readable standard for cognitive embodiment and robot interoperability.'
 const ecmSiteId='114323a5-7925-4ad1-ad91-65a46440c6b9'
-const ecmApiBase='https://www.ecm.plus'
+// ECM is the sole Google Consent Mode and tag lifecycle owner.
+const ecmApiBase='https://ecm.plus'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://openrgd.org'),
@@ -91,17 +92,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 apiBase: "${ecmApiBase}"
               };
 
-              window.dataLayer = window.dataLayer || [];
-              window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
-              gtag("consent", "default", {
-                analytics_storage: "denied",
-                ad_storage: "denied",
-                ad_user_data: "denied",
-                ad_personalization: "denied",
-                functionality_storage: "granted",
-                security_storage: "granted",
-                wait_for_update: 500
-              });
             `,
           }}
         />
