@@ -32,9 +32,13 @@ export default function TimeMemoryPage() {
 
       <WorkSection kicker="MEMORY MODEL" title="Later interpretation must not rewrite old evidence.">
         <p>
-          Chronons are append-only canonical evidence. Episodic, semantic, procedural, autobiographical and relationship memories
+          The candidate ownership model treats Chronons as append-only canonical evidence. Episodic, semantic, procedural, autobiographical and relationship memories
           are projections that may change, consolidate or be rebuilt while retaining references to the evidence they came from.
         </p>
+      </WorkSection>
+
+      <WorkSection kicker="LATER CANDIDATES" title="Event time, commit time and interpretation are not interchangeable.">
+        <p>Core-D and EVOL explore explicit history receipts and bitemporal review; RGD Memory studies bounded derived projections. These proposals do not establish an authenticated History read/write service. See the <a href="/architecture#knowledge-core-time-history">Core-D status</a> and <a href="/research#knowledge-memory">Memory research status</a>.</p>
       </WorkSection>
 
       <WorkSection kicker="ONEIRIC PROVENANCE" title="Dreamed experience is not physical history.">

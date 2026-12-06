@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "SEO-0.3C.1",
+  "reviewed_at": "2026-12-06",
+  "scope": "SELECTED_PUBLIC_SOURCE_SNAPSHOT",
+  "status": "INFORMATIVE_NOT_NORMATIVE",
+  "canonical": {
+    "repository": "OpenRGD/openrgd",
+    "snapshot_sha": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+    "snapshot_date": "2026-09-27",
+    "standard_version": "0.2.0",
+    "standard_maturity": "Draft",
+    "kernel_profile_version": "0.1.0",
+    "toolchain_version": "0.1.1",
+    "agent_contracts_version": "0.1.0",
+    "agent_contracts_maturity": "candidate",
+    "integrity_hash": "sha256:c049dc3fb91c19e668ef0d35b9b40d9052caf1a458b1a108d58b1896189dd5f9",
+    "sources": [
+      {
+        "repository": "OpenRGD/openrgd",
+        "commit": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+        "path": "spec/manifest.jsonc",
+        "blob": "0f038dde7ae12c6ecaea2891b5afea86599a0624",
+        "branch_state": "MAIN"
+      },
+      {
+        "repository": "OpenRGD/openrgd",
+        "commit": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+        "path": "VERSIONING.md",
+        "blob": "17a771daf51134a320dd10b5ebf0ac3e799f62b1",
+        "branch_state": "MAIN"
+      },
+      {
+        "repository": "OpenRGD/openrgd",
+        "commit": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+        "path": "contracts/agent/v0.1.0/STATUS.json",
+        "blob": "c51dd69469f9804d0cb9971b6fccf73d5a545c2a",
+        "branch_state": "MAIN"
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "core-goal-effect",
+      "title": "Core-B: goals and effects",
+      "group": "architecture",
+      "maturity": "CONTRACT_CANDIDATE",
+      "summary": "Separates cognitive goal proposals, admission, Work and independently checked effect decisions. The candidate ABI describes bounded cross-record interfaces.",
+      "limit": "Shape and synthetic consumer conformance are not authenticated effect grants or a deployed kernel.",
+      "related": "/architecture/agent-contracts",
+      "sources": [
+        {
+          "repository": "OpenRGD/openrgd",
+          "commit": "55a034ceb1cdaab8bed6848fcdde85c9436bc9e0",
+          "path": "contracts/kernel/v0.1.0/STATUS.json",
+          "blob": "0daa29644896396bfec2875176f2b46d139a1608",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 11
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "core-identity-trust",
+      "title": "Core-C: identity and trust",
+      "group": "architecture",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "Identity, retained trust state, current authority, independent witness evidence and disclosure are separate review concerns. The latest inspected durability inventory is a candidate source-lab characterization.",
+      "limit": "Its machine-readable status explicitly denies verified current authority, verified durable witness, disclosure and actuation. Operational acceptance remains on hold.",
+      "related": "/robot-identity-provenance",
+      "sources": [
+        {
+          "repository": "OpenRGD/openrgd",
+          "commit": "96e2b2ea5ce0814ca56340cf04ce913afcc642fc",
+          "path": "docs/reconciliation/witness-durability/STATUS.json",
+          "blob": "f26bc5e951d1915367f4db95087417083260bd88",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 65
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "core-time-history",
+      "title": "Core-D: time, history and memory",
+      "group": "architecture",
+      "maturity": "CONTRACT_CANDIDATE",
+      "summary": "Proposes temporal and memory record interfaces that separate historical assertions, import/commit time, later interpretation and history receipts.",
+      "limit": "The status provides no authority implementation. Qualified anchors, an actual history writer, producer/consumer review and governance remain separate gates.",
+      "related": "/architecture/time-memory",
+      "sources": [
+        {
+          "repository": "OpenRGD/openrgd",
+          "commit": "7b15fda5c825f9359ce0045377ec38364de19efb",
+          "path": "contracts/temporal-memory/v0.1.0/STATUS.json",
+          "blob": "1addcda79c00767724ab42a9c4051c749a0d21c3",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 14
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "evolution",
+      "title": "Evolution and historical knowledge",
+      "group": "architecture",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "EVOL bitemporal review distinguishes supplied body revisions, historical declarations and later assessments. It separates evidence about an earlier state from knowledge actually available at an earlier time.",
+      "limit": "Offline review only. No canonical History query service, time authority, verified physical reconstruction or permission to disclose historical records.",
+      "related": "/architecture/time-memory",
+      "sources": [
+        {
+          "repository": "OpenRGD/openrgd",
+          "commit": "74256e7b4e675f437d79a011a5ea04fd441aec01",
+          "path": "contracts/evolution/v0.2.0/BITEMPORAL_KNOWLEDGE_QUERIES.md",
+          "blob": "c0ba7eb7f894066db6af9168d1a45dcc515315d6",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 53
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "cognition",
+      "title": "RGD Cognition",
+      "group": "architecture",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "A disposable CPU provider lab evaluates fixed local model candidates separately from goal admission and effect authority. Model inference is not synonymous with cognitive authorization.",
+      "limit": "The reviewed lab is not the installed runtime, a selected production provider, a physical benchmark or proof of autonomous Work execution.",
+      "related": "/architecture/agent-contracts",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-cognition",
+          "commit": "df8e9d980bad437edf89c79e2c6c689ef82f1ec9",
+          "path": "docs/COG-M3-1B-LOCAL-PROVIDER-LAB.md",
+          "blob": "3402662d49b03e5c88ef3cb7b98efea7327ded6b",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 23
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "reality-ingress",
+      "title": "Reality Ingress",
+      "group": "architecture",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "The bounded delivery lab separates original and normalized records from a fixture-scoped release decision. A distinct gate checks supplied currentness, consent and lease constraints.",
+      "limit": "Synthetic cooperative tests only. No real issuer, clock qualification, live sensor-to-cognition admission or operational consent service is established.",
+      "related": "/architecture/runtime-boundary",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-reality-ingress",
+          "commit": "55fb244afa419436321582b0da5d56b3c5400e2c",
+          "path": "docs/RI-LIVE-M21B2C-LEASE.md",
+          "blob": "ee3b5d75bacf8d38c9fbaa30d130cfdbbcbc77e5",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 20
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "peripheral-manager",
+      "title": "Peripheral Manager",
+      "group": "architecture",
+      "maturity": "MERGED_SOURCE_CANDIDATE",
+      "summary": "The standalone PERIPH source baseline separates device identity, acquisition ownership and read-only consumption. Follow-up research characterizes actual owner I/O and persistence behavior against explicit vectors.",
+      "limit": "Source extraction is not an installation or approved host service. The independent persistence comparison remains draft; green characterization does not establish portable parity or operational authority.",
+      "related": "/architecture/runtime-boundary",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-periph",
+          "commit": "a36c2d7c42b0bb3f4b2e4c78b42b999be0fac6cd",
+          "path": "README.md",
+          "blob": "b39b34ec512e05627f3eecdbe053f739a918bab8",
+          "branch_state": "MAIN"
+        },
+        {
+          "repository": "OpenRGD/rgd-periph",
+          "commit": "6950697e5f1cc785800db2f5d82b4d5036e358a8",
+          "path": "docs/INDEPENDENT-PERSISTENCE-PARITY.md",
+          "blob": "a776e69bf1d8e4a9fad78fe58c9c74dc1f09ef92",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 11
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "console",
+      "title": "OpenRGD Console",
+      "group": "architecture",
+      "maturity": "SOFTWARE_BASELINE",
+      "summary": "The Console documents a non-actuating v0.4.3 software baseline for inspection and robot setup. Later peripheral extraction work is separately identified as candidate source.",
+      "limit": "No claim of a newer released Console, device commissioning, verified physical compatibility or motor readiness.",
+      "related": "/architecture/runtime-boundary",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-console",
+          "commit": "b331dd32415eeda0d107676920a6dea91170cc4f",
+          "path": "README.md",
+          "blob": "91a45f6eea68aa6bd9e94b1e3fdd27eb3851a4ac",
+          "branch_state": "MAIN"
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "memory",
+      "title": "RGD Memory",
+      "group": "research",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "The research program studies bounded derived memory and reflective processing using controlled synthetic workloads. The inspected final-cut report distinguishes complete chains from budget holds and records modeled work rather than CPU measurements.",
+      "limit": "Residual final-cut feasibility and comparative execution remain on hold. The reported engineering diagnostics are not evidence of superior memory quality, a deployed autobiography or a scientific conclusion.",
+      "related": "/research/theses/history-versus-memory",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-memory",
+          "commit": "eb0b77238a90176a5b3d746d8216c785dd2ce1a2",
+          "path": "docs/research/MEM_CHR_01D5B4C4E25_FINDINGS.md",
+          "blob": "0bfcf971809cd76c04574f3dc1cea6f45522f3c1",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 28
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "calibration",
+      "title": "RGD Calibration",
+      "group": "research",
+      "maturity": "MERGED_SOURCE_CANDIDATE",
+      "summary": "The merged passive-reference increment reviews already supplied calibration records, selected estimates and independent reference declarations, without acquiring new measurements.",
+      "limit": "Offline supplied-evidence diagnostic only. Native joint/encoder admission, instrument independence, physical calibration, correction and execution authority remain unaccepted.",
+      "related": "/research/theses/calibration-file-versus-physical-truth",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-calibration",
+          "commit": "609fac5a833e17df52e5fbe9a7fad39143f8d956",
+          "path": "docs/CAL_SCHEMA_01E3B_PASSIVE_REFERENCES.md",
+          "blob": "d724e6ab7194dcdf15cee19b37cd308b4047bedc",
+          "branch_state": "MAIN"
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "proprioception",
+      "title": "RGD Proprioception",
+      "group": "research",
+      "maturity": "MERGED_SOURCE_CANDIDATE",
+      "summary": "The integrated source baseline implements a synthetic descriptive and predictive cycle: body-state coverage, predictions, residuals, counterevidence and isolated validation recommendations.",
+      "limit": "Not an adopted owner ABI or physical certification. Actual physical evidence remains unknown; automatic model replacement, movement and runtime activation are outside the accepted scope.",
+      "related": "/research/theses/calibration-file-versus-physical-truth",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-proprioception",
+          "commit": "5d8be69fa357302cb357d6dfaee6ea087493e0dd",
+          "path": "README.md",
+          "blob": "ad06cf773e8919d34bb72e07e0eb7490033a7b0f",
+          "branch_state": "MAIN"
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "voice",
+      "title": "RGD Voice",
+      "group": "research",
+      "maturity": "MERGED_SOURCE_CANDIDATE",
+      "summary": "The owner repository preserves local speech input/output experimentation and explicitly separates the source package from registered deployment. Prior operator testing is described as operator evidence.",
+      "limit": "No claim of measured acoustic latency, physical generalization, accepted installation, cognition or motion authority. The voice-latency study remains a separate scientific protocol.",
+      "related": "/research/theses/embodied-voice-latency",
+      "sources": [
+        {
+          "repository": "OpenRGD/rgd-voice",
+          "commit": "ccfb4a434e60bc97ecdd0777d59f0c84fe0d2bdd",
+          "path": "README.md",
+          "blob": "95c6ecfbcb10ad4bcb6c13446e0319d40141b286",
+          "branch_state": "MAIN"
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "chronograf",
+      "title": "Robot Chronograf",
+      "group": "research",
+      "maturity": "CONTRACT_CANDIDATE",
+      "summary": "CHR-0.3A proposes an independent temporal substrate while preserving application ownership. The RFC has a versioned candidate status and explicit owner review gates.",
+      "limit": "The RFC is not normative, accepted or runtime-implemented. It neither changes Chronon ownership nor demonstrates global attestation or qualified time.",
+      "related": "/research/robot-chronograf",
+      "sources": [
+        {
+          "repository": "RobotChronograf/chronograf-spec",
+          "commit": "21a262f6688f89db571fac42a1071995e57ba85f",
+          "path": "docs/rfc/CHR-0.3A/STATUS.json",
+          "blob": "371b409fc8a88e31f9869501cf1ee30d485d0b90",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 1
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "wam-research",
+      "title": "World Action Model research",
+      "group": "research",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "The research index separates competing hypotheses, protocol designs, synthetic worlds, comparators and prospective resource/statistical readiness. The current reviewed index records design-only work and historical development evidence.",
+      "limit": "No preregistration, confirmatory experiment or scientific decision is inferred. Original WAM research stays with its dedicated research repository.",
+      "related": "/research/world-models",
+      "sources": [
+        {
+          "repository": "OpenRGD/worldactionmodel.org",
+          "commit": "442b56c772787ffba4cf62a89f2b909a1e47ad1e",
+          "path": "docs/research/RESEARCH-INDEX.md",
+          "blob": "7f08b3f71d0adff0a4441279fa4955c4a8f0ea36",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 8
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "wam-knowledge",
+      "title": "World Action Models knowledge registry",
+      "group": "research",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "The registry's reviewed documentary handoff identifies missing immutable publisher evidence, distribution correspondence and acquisition requirements for candidate model artifacts.",
+      "limit": "Documentary requirements do not verify binary custody, licensing rights, safe loading or model admission. No external request or acquisition is implied.",
+      "related": "/research/world-models",
+      "sources": [
+        {
+          "repository": "OpenRGD/worldactionmodels.org",
+          "commit": "85c582117aa417b390e6b0a93dd028d1f2bbc9e4",
+          "path": "audit/wam-know-005c/README.md",
+          "blob": "001fe5196a3c0add77d4b052252ce6aa96f396f6",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 9
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    },
+    {
+      "id": "wam-execution",
+      "title": "WAM experimental execution",
+      "group": "research",
+      "maturity": "SOURCE_LAB_CANDIDATE",
+      "summary": "The execution owner reviews bounded synthetic consumer and artifact-lifecycle evidence under independently tracked custody boundaries.",
+      "limit": "Local fixture acceptance is not provider qualification, production execution, actual rights or confirmed all-copy erasure. No authority follows from receipt compatibility.",
+      "related": "/research/world-models",
+      "sources": [
+        {
+          "repository": "OpenRGD/wam.run",
+          "commit": "563e4e86efc6f07d2bf67bbcf940ffc4f5111fb8",
+          "path": "docs/WAM-EXEC-001C.5-governed-consumer-lifecycle-acceptance.md",
+          "blob": "b17c5afdacbc43e7ac8d5f117556aaca2574189f",
+          "branch_state": "OPEN_DRAFT",
+          "pull_request": 4
+        }
+      ],
+      "normative": false,
+      "operational_authority": false
+    }
+  ]
+}
