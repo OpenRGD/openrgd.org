@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "validate:so101": "node scripts/validate-so101-evidence.mjs",
     "validate:theses": "node scripts/validate-thesis-register.mjs",
-    "validate:research": "node scripts/validate-research-program.mjs"
+    "validate:research": "node scripts/validate-research-program.mjs",
+    "validate:knowledge": "node scripts/validate-knowledge-status.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.58.0",

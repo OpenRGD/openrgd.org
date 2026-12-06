@@ -30,6 +30,10 @@ export default function AgentContractsPage() {
         ]}/>
       </WorkSection>
 
+      <WorkSection kicker="RELATED DEVELOPMENT" title="Goal admission, trust and temporal review are distinct proposals.">
+        <p>Later Core-B, Core-C and Core-D branches propose separate goal/effect, identity/trust and temporal-memory interfaces. Their existence does not change the Agent Contracts package maturity. <a href="/architecture#knowledge-status">See source-pinned candidate status.</a></p>
+      </WorkSection>
+
       <WorkSection kicker="GOVERNANCE" title="Candidate means breakable.">
         <p>
           Promotion requires complete schemas and normative text, explicit versioning and compatibility rules,

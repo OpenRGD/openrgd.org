@@ -41,6 +41,15 @@ export default function WorldModelsPage() {
         </p>
       </WorkSection>
 
+      <WorkSection kicker="RESEARCH OWNERSHIP" title="Research, model knowledge and execution are separate tracks.">
+        <WorkGrid items={[
+          {label:'01',title:'Research',copy:'Original hypotheses, protocols and synthetic development studies belong to worldactionmodel.org.'},
+          {label:'02',title:'Knowledge',copy:'Model and artifact evidence requirements belong to worldactionmodels.org.'},
+          {label:'03',title:'Execution',copy:'Bounded experimental consumer and custody conformance belongs to wam.run.'},
+        ]}/>
+        <p>These are distinct development owners, not a claim that the three candidate systems are released. Read the <a href="/research#knowledge-wam-research">pinned status and evidence boundaries</a> before interpreting their results.</p>
+      </WorkSection>
+
       <WorkSection kicker="BACKENDS" title="One protocol can host different kinds of predictors.">
         <p>
           The research direction is intentionally model-agnostic: deterministic physics, learned video/world models,
