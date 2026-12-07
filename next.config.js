@@ -1,11 +1,18 @@
 /** @type {import('next').NextConfig} */
+// Dormant host commissioning gate. The flag is not visitor consent or a
+// provider grant; ECM remains the sole tag owner and must authorize effects.
+// Google Analytics without Ads: https://developers.google.com/tag-platform/security/guides/csp
+const standardGa4Csp = process.env.ECM_GA4_STANDARD_CSP === 'true'
+const ga4Script = standardGa4Csp ? ' https://www.googletagmanager.com' : ''
+const ga4Image = standardGa4Csp ? ' https://www.googletagmanager.com https://*.google-analytics.com' : ''
+const ga4Connect = standardGa4Csp ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com' : ''
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.ecm.plus https://ecm.plus https://*.ecm.plus",
+  "script-src 'self' 'unsafe-inline' https://www.ecm.plus https://ecm.plus https://*.ecm.plus"+ga4Script,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob:"+ga4Image,
   "font-src 'self' data:",
-  "connect-src 'self' https://www.ecm.plus https://ecm.plus https://*.ecm.plus",
+  "connect-src 'self' https://www.ecm.plus https://ecm.plus https://*.ecm.plus"+ga4Connect,
   "media-src 'self'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

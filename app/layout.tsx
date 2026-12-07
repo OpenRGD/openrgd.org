@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import AmbientMotion from '../components/ambient-motion'
+import EcmNavigation from '../components/ecm-navigation'
+import { Suspense } from 'react'
 import './globals.css'
 
 const siteDescription='An open, machine-readable standard for cognitive embodiment and robot interoperability.'
@@ -121,6 +123,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
         <AmbientMotion />
+        <Suspense fallback={null}><EcmNavigation /></Suspense>
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>
