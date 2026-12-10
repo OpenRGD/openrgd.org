@@ -10,6 +10,7 @@ export const metadata = standardMetadata({
 })
 
 const foundational = [
+  ['/blog/from-actuator-datasheets-to-robot-descriptions','Actuator Research','DOCUMENTARY STUDY','research','ACT-RS-001: an open working paper on rating semantics, electrical and mechanical boundaries, and source-backed robot descriptions.'],
   ['/research/methodology','Research Methodology','RESEARCH FOUNDATION','research','Question-first protocols, experimental controls, pre-registration and provenance for five planned studies.'],
   ['/research/theses','Research Thesis Register','RESEARCH','research','19 falsifiable theses; five evidence-bounded dossiers on Cognition, Life, memory, calibration and voice latency.'],
   ['/physical-ai','Physical AI','RESEARCH','research','Perception, reasoning, simulation, control and safety when actions become physical.'],
