@@ -29,6 +29,10 @@ export default function RobotChronografPage() {
         ]}/>
       </WorkSection>
 
+      <WorkSection kicker="CANDIDATE RFC" title="Temporal infrastructure has its own research and governance boundary.">
+        <p>Chronograf 0.3A is a non-normative architectural proposal, not a deployed time authority. Its status and source pin are recorded in the <a href="/research#knowledge-chronograf">public research reconciliation</a>. Chronon ownership remains separate.</p>
+      </WorkSection>
+
       <WorkSection kicker="OWNERSHIP" title="Chronograf measures time; it does not own memory.">
         <p>
           In the candidate model, Robot Chronograf owns measurement and anchors. RGD Physics owns Chronon semantics.

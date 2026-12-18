@@ -1,3 +1,4 @@
+import { KnowledgeStatusLink } from '@/components/knowledge-status'
 import type { Metadata } from 'next'
 import ReferenceProvenance from '@/components/reference-provenance'
 import { referenceMetadata, type CitationRecordData } from '@/lib/seo/provenance'
@@ -102,6 +103,11 @@ export default function ReleasesPage() {
             ['Signing boundary','A digest proves content identity; stable trust-sensitive claims require the signing/attestation lifecycle defined by policy.'],
           ].map(([title,copy])=><article className="content-card" key={title}><h3>{title}</h3><p>{copy}</p></article>)}
         </div>
+      </section>
+
+      <section className="shell content-section">
+        <div className="content-section-head"><p className="kicker">DEVELOPMENT STATUS</p><h2>The standard and its ecosystem evolve on separate axes.</h2></div>
+        <KnowledgeStatusLink />
       </section>
 
       <section className="shell content-cta">

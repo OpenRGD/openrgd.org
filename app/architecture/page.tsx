@@ -1,3 +1,4 @@
+import { KnowledgeStatusSection } from '@/components/knowledge-status'
 import type { Metadata } from 'next'
 import ReferenceProvenance from '@/components/reference-provenance'
 import { referenceMetadata, type CitationRecordData } from '@/lib/seo/provenance'
@@ -132,6 +133,7 @@ export default function ArchitecturePage() {
           <a className="button ghost" href="/spec">Specification →</a>
         </div>
       </section>
+      <KnowledgeStatusSection group="architecture" />
       <SiteFooter />
     </main>
   )

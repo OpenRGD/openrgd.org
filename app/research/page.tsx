@@ -1,3 +1,4 @@
+import { KnowledgeStatusSection } from '@/components/knowledge-status'
 import { standardMetadata } from '@/lib/seo/provenance'
 import SiteHeader from '@/components/site-header'
 import SiteFooter from '@/components/site-footer'
@@ -88,6 +89,7 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      <KnowledgeStatusSection group="research" />
       <SiteFooter />
     </main>
   )

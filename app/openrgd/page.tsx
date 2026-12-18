@@ -1,3 +1,4 @@
+import { KnowledgeStatusLink } from '@/components/knowledge-status'
 import type { Metadata } from 'next'
 import ReferenceProvenance from '@/components/reference-provenance'
 import { referenceMetadata, type CitationRecordData } from '@/lib/seo/provenance'
@@ -161,6 +162,11 @@ export default function OpenRGDPage() {
           Validation, compilation and grounding context do not prove hardware compatibility,
           operational safety or execution authorization.
         </p>
+      </section>
+
+      <section className="shell content-section">
+        <div className="content-section-head"><p className="kicker">DEVELOPMENT STATUS</p><h2>The standard and its ecosystem evolve on separate axes.</h2></div>
+        <KnowledgeStatusLink />
       </section>
 
       <section className="shell content-cta">
