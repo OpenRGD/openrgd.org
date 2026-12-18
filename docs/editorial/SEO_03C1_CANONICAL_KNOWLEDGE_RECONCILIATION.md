@@ -20,3 +20,24 @@ Architecture and Research share the same source registry; Releases and About Ope
 
 ## Change control
 Update the snapshot date only after actual re-review of each selected source, preserve prior revisions through Git history, and update source references and limitations together. New owner repos require explicit public-source scope review. Validator checks closed shapes, known public repositories, exact SHA formats, canonical snapshot consistency, routes and negative non-promotion cases; it does not authenticate remote blobs during CI or semantically prove the prose. The website continues to explain, not replace, the authoritative source.
+
+## SEO-0.5C.6 — Owner graph handoff (18 December 2026)
+
+Review-only successor; preserve the original snapshot, review date and all 20 exact source pins. Reconciliation against website main `ffedfeb7e66715bd9bc4a819eb0991e911f0dccf` and original candidate `012e4a9438aa11fcdfb2e35f024f3299339d9b31`: seventeen candidate paths, seven upstream paths, one overlap (Web CI). Preserve upstream About, layout, Next configuration and ECM navigation/ownership tests. Add the knowledge validation step alongside ECM validation, not in place of it.
+
+All 20 historical pinned file blob IDs were checked again against GitHub source responses; thirteen source repositories were confirmed public. The twelve referenced draft PRs remain open drafts. Nine retain their reviewed heads. Main still matches the reviewed canonical Core, PERIPH, Console, CAL and Voice revisions. The following owner refs have advanced beyond this selected snapshot; this observation is not a semantic review or a new source admission:
+
+| Owner | Historical source revision | Observed successor |
+| --- | --- | --- |
+| Proprioception main | `5d8be69fa357302cb357d6dfaee6ea087493e0dd` | `348f86fd97fa19fd911e0ca4a6bc82079416e16a` |
+| WAM Research #8 | `442b56c772787ffba4cf62a89f2b909a1e47ad1e` | `4559c80a515aedf8017213ca2a1992fb68edc562` |
+| WAM Knowledge #9 | `85c582117aa417b390e6b0a93dd028d1f2bbc9e4` | `c4fc2eedab2e217d4bce847b6ef52a5b47de3a30` |
+| WAM Execution #4 | `563e4e86efc6f07d2bf67bbcf940ffc4f5111fb8` | `19f210b5aeb96714980d9e15dc059dba13e59d15` |
+
+Retain the 6 December review as a dated historical selection; no claim that its branches are the latest, and no new review date assigned to the registry. Re-review changed sources and their limitations together in an explicit successor edition. Do not copy private experimental evidence or unadmitted results.
+
+### Informational identity crosswalk
+
+The existing WAM Authority public projection distinguishes the [research programme](https://italiarobotica.it/ricerca/wam#project), [working term](https://worldactionmodels.org/what-is-a-world-action-model/#term) and [taxonomy](https://worldactionmodels.org/taxonomy/#term-set). The three WAM graph modules at Knowledge `79f874780839c20f5ba2130302c5ee285f0a3205`, Research `d4a5f4b420d8644125d4573a1b5457b6d1a53c98` and Execution `9ee3eea43449ba29deb9d2a5839f6b8827aa5d6a` share exact blob `f32688bbfa0dfc1eb8a73f1ac101bd3a9260cff2`. The institutional module uses the same blob. Reuse these public identities as references; do not generate a competing WAM graph, declare identity equivalence, or import held records. The OpenRGD world-model page provides ordinary contextual links to the existing informational pages. It does not declare new structured-data identities or alter canonical URLs, sitemap or ownership.
+
+Keep the original OpenRGD thesis and study IDs (including the local RQ-001), WAM Research's distinct local RQ-001, the VLA backlog and SO-101 evidence identifiers in their respective owner registries. A related source record is not an identity alias. Any future shared catalog binding or scientific publication follows the corresponding owner's review, exact edition, evidence, and authorization gates. No CMS, database, normative Core, release version, permissions, physical experiment or new publication is part of this candidate.

@@ -124,7 +124,7 @@ export default function AboutPage() {
           <article className="content-card">
             <h3>Current steward</h3>
             <p>
-              The canonical governance record names Pasquale Ranieri (@phate6872) as the
+              The canonical governance record names <a href="https://paky.dev/#about" className="underline underline-offset-4">Pasquale Ranieri (@phate6872)</a> as the
               current project steward.
             </p>
           </article>

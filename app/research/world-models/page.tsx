@@ -47,7 +47,8 @@ export default function WorldModelsPage() {
           {label:'02',title:'Knowledge',copy:'Model and artifact evidence requirements belong to worldactionmodels.org.'},
           {label:'03',title:'Execution',copy:'Bounded experimental consumer and custody conformance belongs to wam.run.'},
         ]}/>
-        <p>These are distinct development owners, not a claim that the three candidate systems are released. Read the <a href="/research#knowledge-wam-research">pinned status and evidence boundaries</a> before interpreting their results.</p>
+        <p>The <a href="https://italiarobotica.it/ricerca/wam">institutional research programme</a>, <a href="https://worldactionmodels.org/what-is-a-world-action-model/">working scientific definition</a> and <a href="https://worldactionmodels.org/taxonomy/">editorial taxonomy</a> have distinct public identities. For original research and methods see <a href="https://worldactionmodel.org/program/">WAM Research</a>; for technical reference and reproducibility see <a href="https://wam.run/reproducibility/">wam.run</a>.</p>
+        <p>These informational references do not admit a model, confer execution authority or establish scientific results. The <a href="/research#knowledge-wam-research">pinned status and evidence boundaries</a> describe the selected 6 December 2026 source review, not the current state of every owner branch.</p>
       </WorkSection>
 
       <WorkSection kicker="BACKENDS" title="One protocol can host different kinds of predictors.">

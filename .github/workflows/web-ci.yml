@@ -38,5 +38,8 @@ jobs:
       - name: Validate source-pinned knowledge status and non-promotion gates
         run: npm run validate:knowledge
 
+      - name: Verify ECM ownership and restricted tracking transport
+        run: node scripts/validate-ecm-ownership.mjs
+
       - name: Build
         run: npm run build
