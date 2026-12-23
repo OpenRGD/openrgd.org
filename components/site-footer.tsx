@@ -15,6 +15,7 @@ export default function SiteFooter() {
           <a href="/docs">Developers</a>
           <a href="/blog">Blog</a>
           <a href="/about">About</a>
+          <a href="/ecosystem">OpenRGD Ecosystem</a>
           <a href="/governance">Governance</a>
           <a href="/security">Security</a>
           <a href="/community">Community</a>

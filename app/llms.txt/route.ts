@@ -22,6 +22,7 @@ export async function GET() {
     '## Start here',
     '',
     '- Project overview: ' + base + '/openrgd',
+    '- OpenRGD Ecosystem: ' + base + '/ecosystem',
     '- Specification: ' + base + '/spec',
     '- Architecture: ' + base + '/architecture',
     '- Governance: ' + base + '/governance',

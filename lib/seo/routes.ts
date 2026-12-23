@@ -78,6 +78,7 @@ export const indexableStaticRoutes = [
   '/robot-identity-provenance',
   '/blog',
   '/about',
+  '/ecosystem',
   '/governance',
   '/security',
   '/community',
