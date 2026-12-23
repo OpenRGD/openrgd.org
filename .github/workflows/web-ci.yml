@@ -41,5 +41,8 @@ jobs:
       - name: Verify ECM ownership and restricted tracking transport
         run: node scripts/validate-ecm-ownership.mjs
 
+      - name: Validate ecosystem navigation and discovery
+        run: node scripts/validate-ecosystem.mjs
+
       - name: Build
         run: npm run build
