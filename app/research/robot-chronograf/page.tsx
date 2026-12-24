@@ -39,6 +39,10 @@ export default function RobotChronografPage() {
           The embodied runtime owns memory projection and recall. This prevents timestamp infrastructure from becoming an accidental memory system.
         </p>
       </WorkSection>
+      <WorkSection kicker="OPENRGD ECOSYSTEM" title="Temporal evidence and reproducibility.">
+        <p>Clock-domain and timestamp semantics complement the physical and causal questions discussed in <a href="/research/rgd-physics">RGD Physics</a>. <a href="https://wam.run/reproducibility/">WAM execution and reproducibility</a> provides a separate context for recording conditions and evidence. These links do not establish clock synchronization, independent reproduction or execution authority.</p>
+        <p><a href="/ecosystem">Explore the OpenRGD Ecosystem</a> · <a href="https://italiarobotica.it/ecosistema-openrgd">Italia Robotica — applied research (Italian)</a></p>
+      </WorkSection>
     </WorkPage>
   )
 }

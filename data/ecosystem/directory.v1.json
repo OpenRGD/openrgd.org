@@ -114,10 +114,10 @@
       "key": "compliance",
       "group": "resources",
       "name": "Robot Compliance",
-      "url": "https://github.com/OpenRGD/robotcompliance",
-      "kind": "archive",
-      "en": "European robotics compliance research and evidence custody. Working research corpus, not reviewed legal advice or certification.",
-      "it": "Ricerca sulla conformità robotica europea e custodia delle evidenze. Corpus di lavoro, non parere legale revisionato né certificazione."
+      "url": "https://robotcompliance.eu/research",
+      "kind": "site",
+      "en": "European robotics compliance research and evidence custody. Research reference, not reviewed legal advice or certification.",
+      "it": "Ricerca sulla conformità robotica europea e custodia delle evidenze. Riferimento di ricerca, non parere legale revisionato né certificazione."
     },
     {
       "key": "glossary",
