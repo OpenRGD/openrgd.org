@@ -40,6 +40,10 @@ export default function EthicsDecisionTracePage() {
           Likewise, the candidate contract explicitly avoids declaring one scalar energy or thermodynamic quantity to be universal moral value.
         </p>
       </WorkSection>
+      <WorkSection kicker="OPENRGD ECOSYSTEM" title="Decision governance and compliance evidence are distinct.">
+        <p><a href="/robot-safety-architecture">Robot safety architecture</a> discusses engineering boundaries. <a href="https://robotcompliance.eu/research">Robot Compliance research</a> explores documentary evidence and European robotics compliance; its <a href="https://github.com/OpenRGD/robotcompliance">working research corpus</a> remains distinct from legal advice and certification. An ethical audit artifact is not a conformity assessment or an authorization to act.</p>
+        <p><a href="/ecosystem">Explore the OpenRGD Ecosystem</a> · <a href="https://italiarobotica.it/ecosistema-openrgd">Italia Robotica — applied research (Italian)</a></p>
+      </WorkSection>
     </WorkPage>
   )
 }

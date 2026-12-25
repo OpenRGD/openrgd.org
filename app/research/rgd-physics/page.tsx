@@ -36,6 +36,10 @@ export default function RgdPhysicsPage() {
           while RGD Physics can act as a physical/causal verifier. Neither is automatically the embodied runtime.
         </p>
       </WorkSection>
+      <WorkSection kicker="OPENRGD ECOSYSTEM" title="Causality, temporal measurement and physical transfer.">
+        <p><a href="/research/robot-chronograf">Robot Chronograf</a> explores temporal anchors and uncertainty. <a href="https://simtoreal.org/">SimToReal</a> explores the relationship between simulation and physical systems. These complementary research directions do not establish an accepted physical theory or validated transfer of a candidate kernel.</p>
+        <p><a href="/ecosystem">Explore the OpenRGD Ecosystem</a> · <a href="https://italiarobotica.it/ecosistema-openrgd">Italia Robotica — applied research (Italian)</a></p>
+      </WorkSection>
     </WorkPage>
   )
 }
